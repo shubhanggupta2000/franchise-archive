@@ -14,6 +14,7 @@ export interface Entry {
   episode?: number;
   year: number;
   dateLabel: string; // Human-readable release date, used only for display
+  releaseDate?: string; // Exact release date in YYYY-MM-DD format
   releaseOrder: number; // 1-indexed position in real-world release order
   chronoOrder: number; // 1-indexed position in in-universe chronological order (community-consensus, approximate)
   saga: string; // Saga / Phase / Era grouping label
