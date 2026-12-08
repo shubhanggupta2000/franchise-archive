@@ -58,6 +58,7 @@ export const narnia: Franchise = {
       title: "Narnia: The Magician's Nephew",
       year: 2027,
       dateLabel: "February 12, 2027 (theatrical); April 2, 2027 (Netflix)",
+      releaseDate: "2027-02-12",
       type: "Film",
       releaseOrder: 4,
       chronoOrder: 1,

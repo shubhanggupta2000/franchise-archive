@@ -23,6 +23,7 @@ export default function SeriesEpisodeCard({ episode }: Props) {
     episode.crossover,
     episode.franchiseId,
   );
+  const isWideSigil = episode.show === "What If...?";
 
   return (
     <article className="flex items-center gap-4 rounded-sm bg-ink-soft/50 p-4">
@@ -55,7 +56,9 @@ export default function SeriesEpisodeCard({ episode }: Props) {
         )}
       </div>
       {sigil && (
-        <div className="flex w-12 shrink-0 justify-center sm:w-16">
+        <div
+          className={`flex shrink-0 justify-center ${isWideSigil ? "w-20 sm:w-28" : "w-12 sm:w-16"}`}
+        >
           <img
             src={sigil}
             alt=""

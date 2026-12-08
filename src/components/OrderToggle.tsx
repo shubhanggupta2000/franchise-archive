@@ -37,7 +37,7 @@ export default function OrderToggle({ mode, onChange, chronoIsOfficial }: Props)
       </div>
       {mode === "chrono" && !chronoIsOfficial && (
         <p className="font-mono text-[11px] text-paper/45">
-          approximate &mdash; fan-consensus placement, not officially confirmed
+          fan-consensus, not officially confirmed
         </p>
       )}
     </div>

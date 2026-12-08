@@ -10,6 +10,20 @@ interface Props {
   franchiseId?: string;
 }
 
+function isEntryUpcoming(entry: Entry): boolean {
+  if (entry.status !== "upcoming") return false;
+  if (!entry.releaseDate) return true;
+
+  const now = new Date();
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+  ].join("-");
+
+  return entry.releaseDate >= today;
+}
+
 export default function EntryCard({
   entry,
   accent,
@@ -23,6 +37,14 @@ export default function EntryCard({
     undefined,
     franchiseId,
   );
+  const isWideSigil =
+    (franchiseId === "mcu" &&
+      (entry.series === "What If...?" || entry.title.startsWith("What If...?"))) ||
+    (franchiseId === "dceu" &&
+      (entry.title === "The Batman" || entry.title.startsWith("Wonder Woman")));
+  const isLightDceuSigil =
+    franchiseId === "dceu" &&
+    entry.title === "Batman v Superman: Dawn of Justice";
   const content = (
     <>
       <div className="flex w-12 shrink-0 flex-col items-center border-r border-dashed border-ink/25 pr-3 sm:w-16">
@@ -44,26 +66,14 @@ export default function EntryCard({
           <span className="font-mono text-[11px] text-ink/55">
             {entry.dateLabel}
           </span>
-          {entry.status === "upcoming" && (
+          {isEntryUpcoming(entry) && (
             <span className="rounded-sm border border-ink/30 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-ink/60">
               Upcoming
             </span>
           )}
         </div>
         <h3 className="mt-1 font-display text-xl leading-tight tracking-wide uppercase sm:text-2xl">
-          {onClick ? (
-            <button
-              type="button"
-              className="appearance-none border-0 bg-transparent p-0 text-left"
-              style={{ color: "inherit", font: "inherit" }}
-              onClick={onClick}
-              aria-expanded={expanded}
-            >
-              {entry.title}
-            </button>
-          ) : (
-            entry.title
-          )}
+          {entry.title}
         </h3>
         <p className="mt-1 font-mono text-[11px] uppercase tracking-wide text-ink/50">
           {entry.saga}
@@ -78,12 +88,14 @@ export default function EntryCard({
         )}
       </div>
       {sigil && (
-        <div className="flex w-14 shrink-0 items-center justify-center sm:w-20">
+        <div
+          className={`flex shrink-0 items-center justify-center ${isWideSigil ? "w-20 sm:w-28" : "w-14 sm:w-20"}`}
+        >
           <img
             src={sigil}
             alt=""
             aria-hidden="true"
-            className="max-h-14 max-w-full object-contain sm:max-h-20"
+            className={`max-h-14 max-w-full object-contain sm:max-h-20${isLightDceuSigil ? " brightness-0" : ""}`}
           />
         </div>
       )}
@@ -93,5 +105,26 @@ export default function EntryCard({
   const className =
     "paper-grain relative flex w-full gap-4 rounded-sm bg-paper p-4 text-left text-ink shadow-[0_6px_18px_rgba(0,0,0,0.25)] sm:p-5";
 
-  return <article className={className}>{content}</article>;
+  return (
+    <article
+      className={`${className}${onClick ? " cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright" : ""}`}
+      onClick={onClick}
+      onKeyDown={
+        onClick
+          ? (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      aria-expanded={onClick ? expanded : undefined}
+      aria-label={onClick ? `Toggle details for ${entry.title}` : undefined}
+    >
+      {content}
+    </article>
+  );
 }
