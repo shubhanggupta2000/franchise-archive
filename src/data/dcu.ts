@@ -59,8 +59,8 @@ export const dcu: Franchise = {
       dateLabel: "August 16, 2026",
       releaseDate: "2026-08-16",
       type: "Series",
-      releaseOrder: 4,
-      chronoOrder: 4,
+      releaseOrder: 5,
+      chronoOrder: 5,
       saga: "Chapter One: Gods and Monsters",
       status: "released",
       synopsis:
@@ -73,8 +73,8 @@ export const dcu: Franchise = {
       dateLabel: "June 26, 2026",
       releaseDate: "2026-06-26",
       type: "Film",
-      releaseOrder: 5,
-      chronoOrder: 5,
+      releaseOrder: 4,
+      chronoOrder: 4,
       saga: "Chapter One: Gods and Monsters",
       status: "released",
       synopsis:

@@ -106,25 +106,17 @@ export default function EntryCard({
     "paper-grain relative flex w-full gap-4 rounded-sm bg-paper p-4 text-left text-ink shadow-[0_6px_18px_rgba(0,0,0,0.25)] sm:p-5";
 
   return (
-    <article
-      className={`${className}${onClick ? " cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright" : ""}`}
-      onClick={onClick}
-      onKeyDown={
-        onClick
-          ? (event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                onClick();
-              }
-            }
-          : undefined
-      }
-      role={onClick ? "button" : undefined}
-      tabIndex={onClick ? 0 : undefined}
-      aria-expanded={onClick ? expanded : undefined}
-      aria-label={onClick ? `Toggle details for ${entry.title}` : undefined}
-    >
+    <article className={className}>
       {content}
+      {onClick && (
+        <button
+          type="button"
+          className="absolute inset-0 z-10 cursor-pointer rounded-sm border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-bright"
+          onClick={onClick}
+          aria-expanded={expanded}
+          aria-label={`Toggle details for ${entry.title}`}
+        />
+      )}
     </article>
   );
 }
